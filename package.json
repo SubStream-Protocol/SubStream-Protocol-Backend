@@ -2,6 +2,11 @@
   "name": "substream-backend",
   "version": "1.0.0",
   "description": "API for SubStream Protocol",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SubStream-Protocol/SubStream-Protocol-Backend.git"
+  },
   "main": "dist/main.js",
   "scripts": {
     "start": "node dist/main",

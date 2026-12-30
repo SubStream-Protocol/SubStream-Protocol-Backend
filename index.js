@@ -130,6 +130,7 @@ const createGlobalStatsRouter = require('./routes/globalStats');
 const createDeviceRoutes = require('./routes/device');
 const createSwaggerRoutes = require('./routes/swagger');
 const createCollaborationRoutes = require('./routes/collaborations');
+const createExaDiscoveryRoutes = require('./routes/exaDiscovery');
 const { buildAuditLogCsv } = require('./src/utils/export/auditLogCsv');
 const { buildAuditLogPdf } = require('./src/utils/export/auditLogPdf');
 const { getRequestIp } = require('./src/utils/requestIp');
@@ -586,6 +587,9 @@ async function createApp(dependencies = {}) {
 
   // ── Usage Quota and Monetization routes ───────────────────────────────────────
   app.use('/api/v1/usage-quota', require('./routes/usageQuota'));
+
+  // ── Exa Open-Web Discovery, Copyright Leak Scan & Creator KYB routes ─────────
+  app.use('/api/exa', createExaDiscoveryRoutes({ exaService: dependencies.exaService }));
 
   // ── CDN token endpoints ────────────────────────────────────────────────────
   app.post('/api/cdn/token', async (req, res) => {

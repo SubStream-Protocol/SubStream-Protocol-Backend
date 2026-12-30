@@ -142,7 +142,17 @@ Enterprise-grade backend for the SubStream Protocol with 28+ production-ready fe
 - Perceptual hashing for video content
 - Fingerprint matching database
 - DMCA compliance
-- **Service**: `src/services/automatedCopyrightFingerprinting.js`
+- **Service**: `src/services/automatedCopyrightFingerprintingService.js`
+
+### Open-Web Discovery, Copyright Leak Detection & Creator KYB (Powered by Exa)
+- **[Exa](https://exa.ai)** as SubStream's default open-web search and content extraction provider
+- Semantic creator channel, topic, and ecosystem discovery (`POST /search`)
+- Open-web piracy & leaked transcript scanner detecting unauthorized mirrors outside official domains for DMCA review
+- Real-time creator KYB & adverse-media web screening (`POST /search` + `POST /contents`) complementing OFAC sanctions checks
+- Built-in SSRF protection, exponential backoff retry, and API-key redaction
+- **Service**: `src/services/exaWebIntelligenceService.js`
+- **Routes**: `routes/exaDiscovery.js`
+- **Tests**: `exaWebIntelligence.test.js`
 
 ### AML/KYC Scanning
 - Sanctions list matching
@@ -358,6 +368,12 @@ API available at `http://localhost:3000`
 - `POST /api/v1/merchants/export-data` - Request export
 - `GET /api/v1/merchants/export-data/:exportId/status` - Track progress
 
+### Open-Web Intelligence & Discovery (Exa)
+- `GET /api/exa/discover?q={query}&limit={n}` - Semantic creator & content discovery
+- `POST /api/exa/discover` - Filtered semantic discovery (`includeDomains` / `excludeDomains`)
+- `POST /api/exa/copyright-scan` - Scan open web for leaked paywalled transcripts & piracy mirrors
+- `POST /api/exa/creator-screening` - Screen creator profiles/domains for adverse media & impersonation
+
 ### Documentation
 - `GET /api/docs` - Interactive Swagger UI
 - `GET /` - API information
@@ -488,6 +504,7 @@ See `.env.example` for all available configuration options including:
 - `SOROBAN_RPC_URL` - Stellar Soroban RPC
 - `STRIPE_SECRET_KEY` - Stripe API key
 - `IPFS_API_KEY` - IPFS service key
+- `EXA_API_KEY` - Exa Search & Contents API key (default open-web discovery, piracy scan & creator KYB)
 - `SENTRY_DSN` - Sentry error tracking
 
 ---
